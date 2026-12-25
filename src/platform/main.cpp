@@ -14,8 +14,8 @@ int main()
 #endif
 
 	SetConfigFlags(FLAG_WINDOW_RESIZABLE);
-	int WindowHeight = 400*2;
-	int WindowWidth = 800*2;
+	int WindowHeight = 300*2;
+	int WindowWidth = 300*2;
 	InitWindow(WindowWidth, WindowHeight, "window name");
 	SetExitKey(KEY_NULL);
 	SetTargetFPS(240);
