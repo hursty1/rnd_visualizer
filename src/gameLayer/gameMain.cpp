@@ -12,18 +12,47 @@ struct GameData
 	int h = 128;
 	std::vector<float> map;
 	Camera2D camera;
+	char* current = "RandomInt";
+	int currentItem = 0;
+	
 }gameData;
 
+static constexpr const char* Modes[] = {
+		"RandomInt",
+		"RandomFloat",
+		"CoordinateRandom",
+		"getPerlinNoise",
+		
+	};
 
 bool initGame() {
 	std::ranlux24_base rng(std::random_device{}());
 	gameData.map.resize(gameData.w * gameData.h);
+	int rngCoordinate = getRandomInt(rng, 99, 999);
+	int rngPerlin = getRandomInt(rng, 99, 999);
 	for (int y=0; y<gameData.h; y++)
 	{
 		for (int x=0; x<gameData.w; x++)
 		{
-			// float v = getRandomFloat(rng, 0, 1);
-			int v = getRandomInt(rng, 0, 1);
+			float v;
+			if (gameData.currentItem == 0)
+			{
+				v = getRandomInt(rng, 0, 1);
+			}
+			if (gameData.currentItem == 1)
+			{
+				v = getRandomFloat(rng, 0, 1);
+
+			}
+			if (gameData.currentItem ==2)
+			{
+				v = getCoordinateRandom(x, y, rngCoordinate);
+			}
+			if (gameData.currentItem == 3)
+			{
+				v = getPerlinNoise(x * 0.05f, y * 0.05f, rngPerlin);
+    			v = (v + 1.0f) / 2.0f;
+			}
 			gameData.map[x + y * gameData.w] = v;
 		}
 	}
@@ -47,6 +76,11 @@ bool updateGame()
 	ImGui::Begin("Debug Pannel");
 	
 	ImGui::SliderFloat("Zoom", &gameData.camera.zoom, 0.f, 8.f);
+	ImGui::Combo("Method", &gameData.currentItem, Modes, IM_ARRAYSIZE(Modes));
+	if (ImGui::Button("Regenerate"))
+	{
+		initGame();
+	}
 	ImGui::End();
 
 #pragma endregion	
