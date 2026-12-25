@@ -14,6 +14,7 @@ struct GameData
 	Camera2D camera;
 	char* current = "RandomInt";
 	int currentItem = 0;
+	int cellSize = 4;
 	
 }gameData;
 
@@ -77,6 +78,7 @@ bool updateGame()
 	
 	ImGui::SliderFloat("Zoom", &gameData.camera.zoom, 0.f, 8.f);
 	ImGui::Combo("Method", &gameData.currentItem, Modes, IM_ARRAYSIZE(Modes));
+	ImGui::SliderInt("Cell Size", &gameData.cellSize, 1, 10);
 	if (ImGui::Button("Regenerate"))
 	{
 		initGame();
@@ -91,9 +93,8 @@ bool updateGame()
 			
 			float value = gameData.map[x + y * gameData.w];
 			Color color = lerpColor(BLACK, WHITE, value);
-			int pixelSize = 4;
 
-			DrawRectangle(x, y, pixelSize, pixelSize, color);
+			DrawRectangle(x*gameData.cellSize, y*gameData.cellSize, gameData.cellSize, gameData.cellSize, color);
 			// DrawPixel(
 			// 	x, y, color
 			// );
